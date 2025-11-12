@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Registrasi Kendaraan Anda</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Tahoma", Arial, sans-serif;
+        }
+
+        body {
+            background: #fafafa;
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .frame {
+            width: 760px;
+            max-width: 96%;
+            border: 6px solid #222;
+            padding: 18px;
+            background: #fff;
+            position: relative;
+        }
+
+        .title {
+            text-align: center;
+            font-weight: 700;
+            font-size: 20px;
+            margin: 0 0 14px 0;
+        }
+
+        .inner {
+            border: 3px solid #222;
+            padding: 18px;
+        }
+
+        form {
+            width: 100%;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 10px 18px;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .row.status {
+            grid-template-columns: 200px 1fr;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 15px;
+            padding-left: 6px;
+        }
+
+        input[type="text"],
+        select,
+        .fake-file {
+            height: 36px;
+            border: 3px solid #222;
+            padding: 6px 10px;
+            font-size: 15px;
+            outline: none;
+            background: #fff;
+        }
+
+        .wide {
+            grid-column: 2 / 3;
+            width: 100%;
+        }
+
+        .inline-group {
+            display: inline-flex;
+            gap: 18px;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .nopel {
+            width: 60%;
+            max-width: 320px;
+        }
+
+        .file-wrap {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .fake-file {
+            flex: 1;
+        }
+
+        .btn-browse {
+            border: 3px solid #222;
+            padding: 6px 12px;
+            background: #eee;
+            cursor: pointer;
+            font-weight: 700;
+            height: 36px;
+        }
+
+        .submit-wrap {
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        button {
+            border: 3px solid #222;
+            background: #fff;
+            padding: 8px 22px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .left-space {
+            padding-left: 6px;
+        }
+
+        @media (max-width:600px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+
+            label {
+                padding-left: 0;
+                margin-bottom: 6px;
+            }
+
+            .wide {
+                grid-column: auto;
+            }
+
+            .nopel {
+                width: 100%;
+            }
+
+            .title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="frame">
+        <div class="title">Registrasi Kendaraan Anda</div>
+
+        <div class="inner">
+            <form>
+
+                <div class="row status">
+                    <label class="left-space">Status</label>
+                    <div class="inline-group">
+                        <label><input type="radio" name="status" value="mahasiswa"> Mahasiswa</label>
+                        <label><input type="radio" name="status" value="dosen"> Dosen</label>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <label class="left-space">NIM/NIDN</label>
+                    <input class="nopel" type="text" name="nim" placeholder="">
+                </div>
+
+                <div class="row">
+                    <label class="left-space">Nama Lengkap</label>
+                    <input class="wide" type="text" name="nama" placeholder="">
+                </div>
+
+                <div class="row">
+                    <label class="left-space">Prodi</label>
+                    <select name="prodi" style="height:36px; border:3px solid #222; padding:6px;">
+                        <option value="">Pilih Prodi</option>
+                        <option>Teknik Informatika</option>
+                        <option>Sistem Informasi</option>
+                        <option>Manajemen</option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <label class="left-space">Jenis Kendaraan</label>
+                    <div class="inline-group">
+                        <label><input type="radio" name="jenis" value="motor"> Motor</label>
+                        <label><input type="radio" name="jenis" value="mobil"> Mobil</label>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <label class="left-space">NoPol</label>
+                    <input class="nopel" type="text" name="nopol" placeholder="">
+                </div>
+
+                <div class="row">
+                    <label class="left-space">Merk</label>
+                    <input class="wide" type="text" name="merk" placeholder="">
+                </div>
+
+                <div class="row">
+                    <label class="left-space">Upload STNK</label>
+                    <div class="file-wrap">
+                        <input type="text" class="fake-file" readonly placeholder="Pilih file...">
+                        <label class="btn-browse" for="stnk">Browse</label>
+                        <input id="stnk" type="file" name="stnk" onchange="fileSelected(event)">
+                    </div>
+                </div>
+
+                <div class="submit-wrap">
+                    <button type="button">Daftar</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function fileSelected(e) {
+            const inputFile = e.target;
+            const fake = document.querySelector('.fake-file');
+            const file = inputFile.files[0];
+            if (file) fake.value = file.name;
+            else fake.value = '';
+        }
+
+        document.querySelector('.btn-browse').addEventListener('click', function () {
+            document.getElementById('stnk').click();
+        });
+    </script>
+</body>
+
+</html>
